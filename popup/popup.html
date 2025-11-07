@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>F.O.C.U.S.</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1 class="logo">F.O.C.U.S.</h1>
+      <p class="subtitle">Forced Operational Cognitive Utility System</p>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats-section">
+      <div class="stat-card">
+        <div class="stat-value" id="tasks-stat">0/0</div>
+        <div class="stat-label">Tasks</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="strikes-stat">0</div>
+        <div class="stat-label">Strikes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="productive-stat">0m</div>
+        <div class="stat-label">Productive</div>
+      </div>
+    </div>
+
+    <!-- Tasks Section -->
+    <div class="section">
+      <h2 class="section-title">TASKS</h2>
+      <div class="task-input-container">
+        <input
+          type="text"
+          id="task-input"
+          class="task-input"
+          placeholder="Add a new task..."
+          maxlength="200"
+        />
+        <button id="add-task-btn" class="btn-add">+</button>
+      </div>
+      <div id="tasks-list" class="tasks-list"></div>
+    </div>
+
+    <!-- Chat Section -->
+    <div class="section">
+      <h2 class="section-title">CHAT</h2>
+      <div id="chat-messages" class="chat-messages"></div>
+      <div class="chat-input-container">
+        <input
+          type="text"
+          id="chat-input"
+          class="chat-input"
+          placeholder="Ask: status, next, break..."
+        />
+        <button id="send-chat-btn" class="btn-send">→</button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <button id="settings-btn" class="btn-footer">⚙️ Settings</button>
+      <button id="refresh-btn" class="btn-footer">🔄 Refresh</button>
+    </div>
+  </div>
+
+  <!-- CRITICAL: Must use type="module" for ES6 imports -->
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

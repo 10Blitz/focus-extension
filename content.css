@@ -1,0 +1,5 @@
+/* content.css - F.O.C.U.S. Content Script Styles */
+/* This CSS is injected into every page via content_scripts in manifest */
+
+/* Placeholder for future content script styles */
+/* Currently, warning overlays are injected via executeScript to avoid CSP issues */

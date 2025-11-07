@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>F.O.C.U.S. Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1 class="logo">F.O.C.U.S. SETTINGS</h1>
+      <p class="subtitle">Configure Your Productivity Enforcer</p>
+    </div>
+
+    <!-- Settings Form -->
+    <div class="settings-section">
+      <!-- OpenAI API Key -->
+      <div class="setting-group">
+        <h2 class="setting-title">🔑 OpenAI API Key</h2>
+        <p class="setting-description">Required for voice functionality. Get your key from platform.openai.com</p>
+        <div class="input-with-button">
+          <input
+            type="password"
+            id="apiKey"
+            class="setting-input"
+            placeholder="sk-..."
+          />
+          <button id="testVoiceBtn" class="btn-secondary">Test Voice</button>
+        </div>
+        <div id="voiceTestResult" class="result-message"></div>
+      </div>
+
+      <!-- Personalization -->
+      <div class="setting-group">
+        <h2 class="setting-title">👤 Personalization</h2>
+        <p class="setting-description">Customize how F.O.C.U.S. communicates with you</p>
+
+        <div style="margin-bottom: 20px;">
+          <label for="userName" style="display: block; margin-bottom: 8px; color: #0ea5e9; font-size: 14px;">Your Name (Optional)</label>
+          <input
+            type="text"
+            id="userName"
+            class="setting-input"
+            placeholder="Enter your name"
+            style="margin-bottom: 5px;"
+          />
+          <p class="slider-description">How should F.O.C.U.S. address you? Leave blank for no personalization.</p>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+          <label for="communicationStyle" style="display: block; margin-bottom: 8px; color: #0ea5e9; font-size: 14px;">Communication Style</label>
+          <select id="communicationStyle" class="setting-input" style="margin-bottom: 5px;">
+            <option value="professional">Professional - Formal & Encouraging</option>
+            <option value="friendly">Friendly - Casual & Supportive</option>
+            <option value="direct">Direct - Straightforward & Brief</option>
+            <option value="motivational">Motivational - High Energy</option>
+          </select>
+          <p class="slider-description">Choose how F.O.C.U.S. speaks to you throughout the day</p>
+        </div>
+
+        <div class="slider-setting">
+          <label for="strictnessLevel">Strictness Level: <span id="strictnessLevelValue">3</span></label>
+          <input
+            type="range"
+            id="strictnessLevel"
+            min="1"
+            max="5"
+            step="1"
+            value="3"
+            class="slider"
+          />
+          <p class="slider-description">1 = Lenient monitoring | 3 = Balanced | 5 = Maximum enforcement</p>
+        </div>
+      </div>
+
+      <!-- Voice Settings -->
+      <div class="setting-group">
+        <h2 class="setting-title">🔊 Voice Settings</h2>
+        <div class="toggle-setting">
+          <label for="voiceEnabled">Enable Voice</label>
+          <input type="checkbox" id="voiceEnabled" class="toggle-checkbox" />
+        </div>
+        <div class="slider-setting">
+          <label for="voiceSpeed">Voice Speed: <span id="voiceSpeedValue">1.0x</span></label>
+          <input
+            type="range"
+            id="voiceSpeed"
+            min="0.5"
+            max="2.0"
+            step="0.1"
+            value="1.0"
+            class="slider"
+          />
+        </div>
+      </div>
+
+      <!-- Strike & Block Settings -->
+      <div class="setting-group">
+        <h2 class="setting-title">⚡ Strike & Block Settings</h2>
+        <div class="slider-setting">
+          <label for="strikeReset">Strike Reset Time: <span id="strikeResetValue">60 min</span></label>
+          <input
+            type="range"
+            id="strikeReset"
+            min="15"
+            max="120"
+            step="5"
+            value="60"
+            class="slider"
+          />
+          <p class="slider-description">Time until strikes reset after no distractions</p>
+        </div>
+        <div class="slider-setting">
+          <label for="blockDuration">Block Duration: <span id="blockDurationValue">30 min</span></label>
+          <input
+            type="range"
+            id="blockDuration"
+            min="10"
+            max="120"
+            step="5"
+            value="30"
+            class="slider"
+          />
+          <p class="slider-description">How long sites are blocked after second strike</p>
+        </div>
+        <div class="slider-setting">
+          <label for="checkInInterval">Check-In Interval: <span id="checkInIntervalValue">45 min</span></label>
+          <input
+            type="range"
+            id="checkInInterval"
+            min="15"
+            max="180"
+            step="15"
+            value="45"
+            class="slider"
+          />
+          <p class="slider-description">Time between productivity check-ins</p>
+        </div>
+      </div>
+
+      <!-- Site Lists -->
+      <div class="setting-group">
+        <h2 class="setting-title">🌐 Distracting Sites</h2>
+        <p class="setting-description">Comma-separated list of domains to monitor and block</p>
+        <textarea
+          id="distractingSites"
+          class="setting-textarea"
+          placeholder="discord.com, reddit.com, youtube.com"
+          rows="4"
+        ></textarea>
+      </div>
+
+      <div class="setting-group">
+        <h2 class="setting-title">✅ Productive Sites</h2>
+        <p class="setting-description">Comma-separated list of domains classified as productive</p>
+        <textarea
+          id="productiveSites"
+          class="setting-textarea"
+          placeholder="github.com, stackoverflow.com"
+          rows="4"
+        ></textarea>
+      </div>
+
+      <!-- Danger Zone -->
+      <div class="setting-group danger-zone">
+        <h2 class="setting-title">⚠️ Danger Zone</h2>
+        <p class="setting-description">These actions cannot be undone</p>
+        <div class="danger-buttons">
+          <button id="clearStrikesBtn" class="btn-danger">Reset Strikes</button>
+          <button id="unblockAllBtn" class="btn-danger">Unblock All Sites</button>
+          <button id="clearDataBtn" class="btn-danger-severe">Clear All Data</button>
+        </div>
+      </div>
+
+      <!-- Save Button -->
+      <div class="save-section">
+        <button id="saveBtn" class="btn-save">💾 Save Settings</button>
+        <div id="saveStatus" class="save-status"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CRITICAL: Must use type="module" for ES6 imports -->
+  <script type="module" src="options.js"></script>
+</body>
+</html>

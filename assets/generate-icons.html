@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>F.O.C.U.S. Icon Generator</title>
+  <style>
+    body {
+      font-family: 'Courier New', monospace;
+      background: #0a0e1a;
+      color: #00ff88;
+      padding: 40px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      text-shadow: 0 0 20px #00ff88;
+    }
+    .instructions {
+      max-width: 800px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+      background: rgba(0, 255, 136, 0.1);
+      padding: 20px;
+      border: 1px solid #00ff88;
+      border-radius: 8px;
+    }
+    .canvas-container {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+    .canvas-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    canvas {
+      border: 2px solid #00ff88;
+      box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+      image-rendering: crisp-edges;
+    }
+    button {
+      background: #00ff88;
+      color: #0a0e1a;
+      border: none;
+      padding: 12px 24px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 4px;
+      margin: 5px;
+      transition: all 0.3s ease;
+    }
+    button:hover {
+      background: #00cc6a;
+      transform: scale(1.05);
+    }
+    .download-all {
+      font-size: 18px;
+      padding: 16px 40px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>F.O.C.U.S. Icon Generator</h1>
+
+  <div class="instructions">
+    <strong>Instructions:</strong><br>
+    1. The icons are generated automatically below<br>
+    2. Right-click each icon and select "Save Image As..."<br>
+    3. Save with the exact filenames: <strong>icon-16.png</strong>, <strong>icon-48.png</strong>, <strong>icon-128.png</strong><br>
+    4. Place the PNG files in the <code>assets/</code> folder<br>
+    5. Reload your Chrome extension
+  </div>
+
+  <div class="canvas-container">
+    <div class="canvas-wrapper">
+      <canvas id="icon16" width="16" height="16" style="width: 128px; height: 128px;"></canvas>
+      <button onclick="downloadIcon('icon16', 'icon-16.png')">Download icon-16.png</button>
+    </div>
+
+    <div class="canvas-wrapper">
+      <canvas id="icon48" width="48" height="48" style="width: 192px; height: 192px;"></canvas>
+      <button onclick="downloadIcon('icon48', 'icon-48.png')">Download icon-48.png</button>
+    </div>
+
+    <div class="canvas-wrapper">
+      <canvas id="icon128" width="128" height="128" style="width: 256px; height: 256px;"></canvas>
+      <button onclick="downloadIcon('icon128', 'icon-128.png')">Download icon-128.png</button>
+    </div>
+  </div>
+
+  <button class="download-all" onclick="downloadAll()">📦 Download All Icons</button>
+
+  <script>
+    // Generate icon on canvas
+    function generateIcon(canvasId, size) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+
+      // Background
+      ctx.fillStyle = '#0a0e1a';
+      ctx.fillRect(0, 0, size, size);
+
+      // Border circle
+      ctx.strokeStyle = '#00ff88';
+      ctx.lineWidth = Math.max(2, size / 32);
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size / 2 - ctx.lineWidth, 0, 2 * Math.PI);
+      ctx.stroke();
+
+      // Grid pattern (subtle)
+      ctx.strokeStyle = 'rgba(0, 255, 136, 0.2)';
+      ctx.lineWidth = 1;
+      const gridSize = Math.max(4, size / 16);
+      for (let x = 0; x < size; x += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, size);
+        ctx.stroke();
+      }
+      for (let y = 0; y < size; y += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(size, y);
+        ctx.stroke();
+      }
+
+      // Text "F"
+      ctx.fillStyle = '#00ff88';
+      ctx.font = `bold ${Math.floor(size * 0.5)}px 'Courier New', monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('F', size / 2, size / 2);
+
+      // Glow effect on text
+      ctx.shadowColor = '#00ff88';
+      ctx.shadowBlur = size / 8;
+      ctx.fillText('F', size / 2, size / 2);
+      ctx.shadowBlur = 0;
+    }
+
+    // Download icon
+    function downloadIcon(canvasId, filename) {
+      const canvas = document.getElementById(canvasId);
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    // Download all icons
+    function downloadAll() {
+      setTimeout(() => downloadIcon('icon16', 'icon-16.png'), 0);
+      setTimeout(() => downloadIcon('icon48', 'icon-48.png'), 300);
+      setTimeout(() => downloadIcon('icon128', 'icon-128.png'), 600);
+    }
+
+    // Generate all icons on page load
+    generateIcon('icon16', 16);
+    generateIcon('icon48', 48);
+    generateIcon('icon128', 128);
+  </script>
+</body>
+</html>

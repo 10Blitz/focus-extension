@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>F.O.C.U.S. - Site Blocked</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Courier New', monospace;
+      background: linear-gradient(135deg, #0a0e1a 0%, #1a0a0a 100%);
+      color: #ff0055;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background-attachment: fixed;
+    }
+
+    .container {
+      max-width: 700px;
+      width: 100%;
+      text-align: center;
+      background: rgba(10, 14, 26, 0.95);
+      border: 3px solid #ff0055;
+      border-radius: 20px;
+      padding: 60px 40px;
+      box-shadow: 0 20px 60px rgba(255, 0, 85, 0.5);
+    }
+
+    .icon {
+      font-size: 100px;
+      margin-bottom: 30px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.1); opacity: 0.8; }
+    }
+
+    h1 {
+      font-size: 56px;
+      font-weight: bold;
+      letter-spacing: 8px;
+      color: #ff0055;
+      text-shadow: 0 0 30px #ff0055, 0 0 60px #ff0055;
+      margin-bottom: 20px;
+      animation: glow 2s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% { text-shadow: 0 0 30px #ff0055, 0 0 60px #ff0055; }
+      50% { text-shadow: 0 0 40px #ff0055, 0 0 80px #ff0055, 0 0 120px #ff0055; }
+    }
+
+    .subtitle {
+      font-size: 20px;
+      color: #ff6b00;
+      margin-bottom: 30px;
+      letter-spacing: 2px;
+    }
+
+    .blocked-site {
+      font-size: 32px;
+      color: #0ea5e9;
+      margin: 30px 0;
+      padding: 20px;
+      background: rgba(255, 0, 85, 0.15);
+      border: 2px solid #ff0055;
+      border-radius: 10px;
+      word-break: break-word;
+    }
+
+    .message-box {
+      background: rgba(255, 107, 0, 0.15);
+      border: 2px solid #ff6b00;
+      border-radius: 12px;
+      padding: 30px;
+      margin: 30px 0;
+      line-height: 1.8;
+    }
+
+    .message {
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .strike-info {
+      background: rgba(255, 0, 85, 0.25);
+      border: 1px solid #ff0055;
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 20px;
+      font-size: 14px;
+      color: #ff0055;
+      font-weight: bold;
+    }
+
+    .countdown-section {
+      margin: 40px 0;
+    }
+
+    .countdown-label {
+      font-size: 14px;
+      color: #ff6b00;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    .countdown {
+      font-size: 72px;
+      font-weight: bold;
+      color: #ff0055;
+      text-shadow: 0 0 40px #ff0055;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 6px;
+      margin-bottom: 20px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 24px;
+      background: #111827;
+      border: 2px solid #ff0055;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ff0055 0%, #ff6b00 100%);
+      transition: width 1s linear;
+      box-shadow: 0 0 30px #ff0055;
+    }
+
+    .actions {
+      margin-top: 40px;
+      padding: 30px;
+      background: rgba(14, 165, 233, 0.1);
+      border: 2px solid #0ea5e9;
+      border-radius: 12px;
+    }
+
+    .action-item {
+      color: #0ea5e9;
+      font-size: 15px;
+      line-height: 1.8;
+      margin: 15px 0;
+    }
+
+    .action-item strong {
+      color: #0ea5e9;
+      text-shadow: 0 0 10px #0ea5e9;
+      font-size: 16px;
+    }
+
+    .footer {
+      margin-top: 40px;
+      font-size: 13px;
+      color: #718096;
+      font-style: italic;
+    }
+
+    .unblocked-message {
+      font-size: 48px;
+      color: #0ea5e9;
+      text-shadow: 0 0 30px #0ea5e9;
+      animation: flash 0.5s ease-in-out;
+    }
+
+    @keyframes flash {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">🚫</div>
+    <h1>BLOCKED</h1>
+    <p class="subtitle">F.O.C.U.S. System Lockdown</p>
+
+    <div class="blocked-site" id="site">Loading...</div>
+
+    <div class="message-box">
+      <p class="message">
+        <strong>Second Strike Confirmed.</strong><br>
+        You received TWO STRIKES for visiting distracting sites.<br>
+        F.O.C.U.S. has taken control. This site is now BLOCKED.
+      </p>
+      <div class="strike-info">
+        STRIKE TWO = FORCED INTERVENTION<br>
+        You had your warning. Now get back to work.
+      </div>
+    </div>
+
+    <div class="countdown-section">
+      <div class="countdown-label">Time Remaining</div>
+      <div class="countdown" id="countdown">--:--:--</div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <div class="action-item">
+        <strong>Want to unlock immediately?</strong><br>
+        Complete a task from your list. Task completion resets strikes and unblocks ALL sites.
+      </div>
+      <div class="action-item">
+        <strong>Strikes reset:</strong> 60 minutes after your last distraction (if you stay focused)
+      </div>
+    </div>
+
+    <div class="footer">
+      F.O.C.U.S. - Forced Operational Cognitive Utility System<br>
+      Your productivity enforcer. Accept no substitutes.
+    </div>
+  </div>
+
+  <script>
+    // Get URL parameters
+    const params = new URLSearchParams(window.location.search);
+    const site = params.get('site');
+    const blockedUntil = parseInt(params.get('until'));
+
+    // Display blocked site
+    const siteEl = document.getElementById('site');
+    siteEl.textContent = site ? site.toUpperCase() : 'UNKNOWN SITE';
+
+    // Countdown timer
+    const countdownEl = document.getElementById('countdown');
+    const progressFill = document.getElementById('progressFill');
+
+    const totalDuration = blockedUntil - Date.now();
+    let intervalId;
+
+    function updateCountdown() {
+      const now = Date.now();
+      const remaining = blockedUntil - now;
+
+      if (remaining <= 0) {
+        // Timer expired - check if still blocked
+        checkIfUnblocked();
+        return;
+      }
+
+      // Calculate time components
+      const hours = Math.floor(remaining / (1000 * 60 * 60));
+      const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((remaining % (1000 * 60)) / 1000);
+
+      // Format with leading zeros
+      const hoursStr = String(hours).padStart(2, '0');
+      const minutesStr = String(minutes).padStart(2, '0');
+      const secondsStr = String(seconds).padStart(2, '0');
+
+      countdownEl.textContent = `${hoursStr}:${minutesStr}:${secondsStr}`;
+
+      // Update progress bar (fills up as time passes)
+      const progress = ((totalDuration - remaining) / totalDuration) * 100;
+      progressFill.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+    }
+
+    async function checkIfUnblocked() {
+      try {
+        const result = await chrome.storage.local.get('blockedSites');
+        const blockedSites = result.blockedSites || [];
+        const now = Date.now();
+
+        // Check if this site is still blocked
+        const isStillBlocked = blockedSites.some(s =>
+          (site.includes(s.url) || s.url.includes(site)) && s.blockedUntil > now
+        );
+
+        if (!isStillBlocked) {
+          handleUnblock();
+        }
+      } catch (error) {
+        console.error('[F.O.C.U.S.] Error checking block status:', error);
+      }
+    }
+
+    function handleUnblock() {
+      clearInterval(intervalId);
+
+      // Show unblocked message
+      countdownEl.textContent = '00:00:00';
+      countdownEl.className = 'countdown unblocked-message';
+      countdownEl.innerHTML = '✓ UNBLOCKED';
+      progressFill.style.width = '0%';
+
+      // Redirect after 1.5 seconds
+      setTimeout(() => {
+        window.history.back();
+      }, 1500);
+    }
+
+    // Start countdown
+    updateCountdown();
+    intervalId = setInterval(updateCountdown, 1000);
+
+    // Listen for storage changes (for immediate unblock via task completion)
+    chrome.storage.onChanged.addListener((changes, namespace) => {
+      if (changes.blockedSites || changes.tasks || changes.strikes) {
+        checkIfUnblocked();
+      }
+    });
+
+    // Check status every 10 seconds as backup
+    setInterval(checkIfUnblocked, 10000);
+
+    console.log('[F.O.C.U.S.] Blocked page loaded for:', site);
+  </script>
+</body>
+</html>
